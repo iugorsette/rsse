@@ -43,6 +43,22 @@ Returns the current simulation state.
 
 Returns timeline snapshots recorded by the engine.
 
+## Schedule Event
+
+`POST /simulations/:id/events`
+
+Request:
+
+```edn
+{:event/id "evt-1"
+ :event/type :mutation
+ :event/tick 1
+ :event/entities ["glucose"]
+ :event/payload {:state :reactive}}
+```
+
+Response is the updated simulation state with the event queued.
+
 ## Read Graph
 
 `GET /simulations/:id/graph`

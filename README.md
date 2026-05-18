@@ -38,6 +38,7 @@ Install the Clojure CLI, then:
 ```bash
 clojure -M:demo
 clojure -M:test
+clojure -M:api
 ```
 
 This repository intentionally starts dependency-light: the engine uses only

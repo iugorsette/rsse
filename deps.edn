@@ -1,8 +1,12 @@
-{:paths ["engine/src" "engine/resources"]
+{:paths ["engine/src" "engine/resources" "api/src" "api/resources"]
 
- :deps {org.clojure/clojure {:mvn/version "1.12.1"}}
+ :deps {org.clojure/clojure {:mvn/version "1.12.1"}
+        metosin/reitit-ring {:mvn/version "0.7.2"}
+        ring/ring-core {:mvn/version "1.13.0"}
+        ring/ring-jetty-adapter {:mvn/version "1.13.0"}}
 
  :aliases
- {:test {:extra-paths ["engine/test"]
+ {:test {:extra-paths ["engine/test" "api/test"]
          :main-opts ["-m" "rsse.engine-test-runner"]}
-  :demo {:main-opts ["-m" "rsse.engine.demo"]}}}
+  :demo {:main-opts ["-m" "rsse.engine.demo"]}
+  :api {:main-opts ["-m" "rsse.api.server"]}}}
