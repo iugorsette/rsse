@@ -1,0 +1,20 @@
+{:entities [{:entity/id "glucose"
+             :entity/type :molecule
+             :entity/name :glucose
+             :entity/energy 50
+             :entity/state :stable}
+            {:entity/id "atp"
+             :entity/type :molecule
+             :entity/name :atp
+             :entity/energy 30
+             :entity/state :charged}]
+ :events [{:event/id "evt-1"
+           :event/type :mutation
+           :event/tick 1
+           :event/entities ["glucose"]
+           :event/payload {:state :reactive}}
+          {:event/id "evt-2"
+           :event/type :decay
+           :event/tick 2
+           :event/entities ["atp"]
+           :event/payload {:energy-loss 5}}]}

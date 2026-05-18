@@ -1,0 +1,8 @@
+{:paths ["engine/src" "engine/resources"]
+
+ :deps {org.clojure/clojure {:mvn/version "1.12.1"}}
+
+ :aliases
+ {:test {:extra-paths ["engine/test"]
+         :main-opts ["-m" "rsse.engine-test-runner"]}
+  :demo {:main-opts ["-m" "rsse.engine.demo"]}}}
