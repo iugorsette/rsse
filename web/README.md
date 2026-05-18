@@ -1,8 +1,8 @@
 # RSSE Web
 
-Future Angular + D3 visualization module.
+Angular + D3 visualization module.
 
-Planned views:
+Implemented views:
 
 - molecular/particle graph
 - temporal timeline
@@ -10,3 +10,12 @@ Planned views:
 - replay controls
 
 The UI should visualize engine state rather than reimplement simulation logic.
+
+Run:
+
+```bash
+npm install
+npm run start
+```
+
+The app expects the API at `http://localhost:3000`.

@@ -1,0 +1,81 @@
+<main class="shell">
+  <section class="topbar">
+    <div>
+      <p class="eyebrow">Reactive Scientific Simulation Engine</p>
+      <h1>RSSE Laboratory</h1>
+    </div>
+
+    <div class="actions" aria-label="Simulation controls">
+      <button type="button" (click)="createSimulation()" [disabled]="busy" title="Criar nova simulação">
+        Reset
+      </button>
+      <button type="button" (click)="scheduleMutation()" [disabled]="busy || !simulation" title="Agendar mutação">
+        Mutation
+      </button>
+      <button type="button" class="primary" (click)="tick()" [disabled]="busy || !simulation" title="Avançar tick">
+        Tick
+      </button>
+    </div>
+  </section>
+
+  <section class="status-strip">
+    <span>{{ status }}</span>
+    <span>Tick {{ simulation?.['sim/tick'] ?? 0 }}</span>
+    <span>{{ entities.length }} entidades</span>
+  </section>
+
+  <section class="workspace">
+    <div class="graph-panel">
+      <header>
+        <h2>Rede molecular</h2>
+        <span>{{ selectedEntity?.['entity/state'] ?? 'sem seleção' }}</span>
+      </header>
+      <svg #graphCanvas role="img" aria-label="Scientific graph visualization"></svg>
+    </div>
+
+    <aside class="side-panel">
+      <section>
+        <h2>Entidade</h2>
+        <dl *ngIf="selectedEntity; else emptySelection">
+          <div>
+            <dt>ID</dt>
+            <dd>{{ selectedEntity['entity/id'] }}</dd>
+          </div>
+          <div>
+            <dt>Tipo</dt>
+            <dd>{{ selectedEntity['entity/type'] }}</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>{{ selectedEntity['entity/state'] }}</dd>
+          </div>
+          <div>
+            <dt>Energia</dt>
+            <dd>{{ selectedEntity['entity/energy'] }}</dd>
+          </div>
+        </dl>
+        <ng-template #emptySelection>
+          <p class="muted">Selecione um nó.</p>
+        </ng-template>
+      </section>
+
+      <section>
+        <h2>Heatmap energético</h2>
+        <div class="energy-list">
+          <div class="energy-row" *ngFor="let entity of entities">
+            <span>{{ entity['entity/id'] }}</span>
+            <meter min="0" max="80" [value]="entity['entity/energy']"></meter>
+            <strong>{{ entity['entity/energy'] }}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Timeline</h2>
+        <ol class="timeline">
+          <li *ngFor="let item of timeline">{{ item }}</li>
+        </ol>
+      </section>
+    </aside>
+  </section>
+</main>

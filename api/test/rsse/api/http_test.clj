@@ -1,5 +1,6 @@
 (ns rsse.api.http-test
-  (:require [clojure.edn :as edn]
+  (:require [cheshire.core :as json]
+            [clojure.edn :as edn]
             [clojure.test :refer [deftest is testing]]
             [rsse.api.http :as http]
             [rsse.api.store :as store])
@@ -9,8 +10,17 @@
   ([method uri] (request method uri nil))
   ([method uri body]
    (cond-> {:request-method method
-            :uri uri}
+            :uri uri
+            :headers {"accept" "application/edn"}}
      body (assoc :body (ByteArrayInputStream. (.getBytes (pr-str body) "UTF-8"))))))
+
+(defn json-request
+  [method uri body]
+  {:request-method method
+   :uri uri
+   :headers {"accept" "application/json"
+             "content-type" "application/json"}
+   :body (ByteArrayInputStream. (.getBytes (json/generate-string body) "UTF-8"))})
 
 (defn parse-body
   [response]
@@ -62,3 +72,18 @@
     (is (= 404 (:status response)))
     (is (= {:error/message "Simulation not found: missing"}
            (parse-body response)))))
+
+(deftest json-clients-can-use-the-api
+  (let [store (store/create-store)
+        app (http/app store)
+        response (app (json-request :post "/simulations"
+                                    {"entities" [{"entity/id" "glucose"
+                                                  "entity/type" "molecule"
+                                                  "entity/name" "glucose"
+                                                  "entity/energy" 50
+                                                  "entity/state" "stable"}]}))
+        body (json/parse-string (:body response))]
+    (is (= 201 (:status response)))
+    (is (= "application/json; charset=utf-8" (get-in response [:headers "content-type"])))
+    (is (= "sim-1" (get body "simulation/id")))
+    (is (= "stable" (get-in body ["sim/entities" "glucose" "entity/state"])))))

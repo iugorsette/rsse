@@ -41,5 +41,12 @@ clojure -M:test
 clojure -M:api
 ```
 
-This repository intentionally starts dependency-light: the engine uses only
-Clojure/JVM standard capabilities so the simulation concepts stay visible.
+Frontend:
+
+```bash
+cd web
+npm install
+npm run start
+```
+
+Open `http://localhost:4200` with the API running on `http://localhost:3000`.
